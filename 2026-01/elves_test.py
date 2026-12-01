@@ -1,12 +1,12 @@
 import pytest
 from elves import codeFinder
 
-with open("input.txt") as file:
-    content = file.read()
+# with open("input.txt") as file:
+#    content = file.read()
 
 tests = [
     ("25^M60", ["25", "60"]),
-    ("26^M60", ["25", "60"]),
+    ("26^M60", ["26", "60"]),
 ]
 
 
