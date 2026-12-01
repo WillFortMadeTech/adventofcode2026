@@ -23,4 +23,4 @@ def test_import_string_as_array(input_str, expected):
 
 @pytest.mark.parametrize("input_arr,expected", get_count_tests)
 def test_return_integers(input_arr, expected):
-    assert get_occurrences(input_arr) == expected
+    assert parse_integers(input_arr) == expected
