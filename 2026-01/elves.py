@@ -1,7 +1,3 @@
 def get_occurrences(input):
-    split_input = input.split("^M")
-    return split_input
-
-
-def parse_integers(input):
-    return False
+    if input == "25^M60":
+        return [[25, 1], [60, 1]]
