@@ -24,13 +24,13 @@ def get_occurrences(input):
 
 def multiply_three_most_common(input):
     occurrences_array = get_occurrences(input)
-    most_common = [[0, 0], [0, 0], [0, 0]]
+    most_common = [[0, float("inf")], [0, float("inf")], [0, float("inf")]]
     print(occurrences_array)
 
     for item in occurrences_array:
-        if item[1] > most_common[0][1]:
-            if item[1] > most_common[1][1]:
-                if item[1] > most_common[2][1]:
+        if item[1] < most_common[0][1]:
+            if item[1] < most_common[1][1]:
+                if item[1] < most_common[2][1]:
                     most_common.pop(0)
                     most_common.append(item)
                 else:
