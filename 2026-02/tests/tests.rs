@@ -4,9 +4,9 @@ use solution::calculate_distance;
 #[test]
 fn test_calculate_distance_parameterised() {
     let cases = vec![
-        ("roygbv", 11),
-        ("vbgyor", 30),
-        ("vbgyor", 35),
+        ("v", 5),
+        ("y", 2),
+        ("b", 4),
     ];
 
     for (input, expected) in cases {

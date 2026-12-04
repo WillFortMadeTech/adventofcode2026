@@ -1,5 +1,23 @@
 pub fn calculate_distance(s: &str) -> usize {
-    let pattern = "roygbv"
-    s.len()
+    let pattern = "roygbv";
+    let pointer = 0;
+    let target = s.as_bytes()[0];
+    let result = calculate_next(pattern.as_bytes(), target, pointer);
+
+    match result {
+        Some(steps) => steps,
+        None => 0, // I need to decide what to return if it's not found, for now I will just write
+        // the function that finde the next position
+
+    }
 }
 
+fn calculate_next(pattern: &[u8], target: u8, ptr: usize) -> Option<usize> {
+    if ptr >= pattern.len(){
+        return None;
+    }
+    if pattern[ptr] == target{
+        return Some(0)
+    }
+    calculate_next(pattern, target, ptr + 1).map(|n| n + 1)
+}
