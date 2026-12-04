@@ -4,8 +4,9 @@ pub fn calculate_distance(s: &str) -> usize {
     let mut total = 0;
 
     for target in s.bytes(){
-        let steps = match calculate_next_wrapping(pattern.as_bytes(), target, pointer){
-            Some(steps) => steps,
+        let next = (pointer + 1) % pattern.len();
+        let steps = match calculate_next_wrapping(pattern.as_bytes(), target, next){
+            Some(steps) => steps + 1,
             None => 0
         };
         total += steps;
@@ -31,6 +32,7 @@ fn calculate_next(pattern: &[u8], target: u8, ptr: usize) -> Option<usize> {
     }
     calculate_next(pattern, target, ptr + 1).map(|n| n + 1)
 }
+
 
 fn calculate_next_wrapping(pattern: &[u8], target: u8, ptr: usize) -> Option<usize> {
     match calculate_next(pattern, target, ptr) { 
