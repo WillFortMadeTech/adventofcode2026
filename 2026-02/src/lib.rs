@@ -36,3 +36,34 @@ fn calculate_next_wrapping(pattern: &[u8], target: u8, ptr: usize) -> Option<usi
         }
     }
 }
+
+pub fn rearrange(s: &str) -> String{
+    let pattern = "roygbv".as_bytes();
+    let mut remaining: Vec<u8> = s.bytes().collect();
+    let mut pointer = 0;
+    let mut result = String::new();
+
+    while !remaining.is_empty(){
+        let mut best_index = 0;
+        let mut best_steps = 0;
+
+        for (i, &c) in remaining.iter().enumerate(){
+            let next = (pointer + 1) % pattern.len();
+            let steps = calculate_next_wrapping(pattern, c, next)
+                .map(|n| n + 1)
+                .unwrap_or(0);
+            if steps > best_steps {
+                best_steps = steps;
+                best_index = i;
+            }
+        }
+        let chosen = remaining.remove(best_index);
+        result.push(chosen as char);
+        pointer = (pointer + best_steps) % pattern.len();
+    }
+    result
+}
+
+pub fn calculate_rearranged_distance(s: &str) -> usize {
+    calculate_distance(&rearrange(s))
+}
