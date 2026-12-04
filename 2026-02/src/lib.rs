@@ -14,13 +14,6 @@ pub fn calculate_distance(s: &str) -> usize {
 
     }
     total
-        // match result {
-    //     Some(steps) => steps,
-    //     None => 0, // I need to decide what to return if it's not found, for now I will just write
-    //     // the function that finde the next position
-
-    // }
-
 }
 
 fn calculate_next(pattern: &[u8], target: u8, ptr: usize) -> Option<usize> {
