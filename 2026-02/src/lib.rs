@@ -1,6 +1,7 @@
 pub fn calculate_distance(s: &str) -> usize {
     let pattern = "roygbv";
-    let pointer = 0;
+    let mut pointer = 0;
+    let mut total = 0;
     let target = s.as_bytes()[0];
     let result = calculate_next(pattern.as_bytes(), target, pointer);
 
@@ -17,7 +18,17 @@ fn calculate_next(pattern: &[u8], target: u8, ptr: usize) -> Option<usize> {
         return None;
     }
     if pattern[ptr] == target{
-        return Some(0)
+        return Some(0);
     }
     calculate_next(pattern, target, ptr + 1).map(|n| n + 1)
+}
+
+fn calculate_next_wrapping(pattern: &[u8], target: u8, ptr: usize) -> Option<usize> {
+    match calculate_next(pattern, target, ptr) { 
+        Some(steps) => Some(steps),
+        None =>{
+            let steps_to_end = pattern.len() - ptr;
+            calculate_next(pattern, target, 0).map(|n| n + steps_to_end)
+        }
+    }
 }
