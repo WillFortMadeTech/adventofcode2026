@@ -1,7 +1,4 @@
-pub fn always_true() -> bool {
-    true
+pub fn calculate_distance(s: &str) -> usize {
+    s.len()
 }
 
-pub fn always_false() -> bool {
-    false
-}

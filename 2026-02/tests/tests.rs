@@ -1,12 +1,14 @@
-use solution::always_true;
-use solution::always_false;
+use solution::calculate_distance;
+
 
 #[test]
-fn test_returns_true() {
-    assert!(always_true());
-}
+fn test_calculate_distance_parameterised() {
+    let cases = vec![
+        ("testing", 7),
+        ("hello", 5),
+    ];
 
-#[test]
-fn test_returns_false() {
-    assert!(!always_false());
+    for (input, expected) in cases {
+        assert_eq!(calculate_distance(input), expected);
+    }
 }
