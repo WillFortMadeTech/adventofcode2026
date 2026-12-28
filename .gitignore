@@ -9,3 +9,7 @@ venv/
 
 # Rust
 target/
+
+# .NET
+bin/
+obj/
