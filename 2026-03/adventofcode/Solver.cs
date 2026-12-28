@@ -1,7 +1,7 @@
 public static class Solver
 {
-    public static string Hello()
+    public static string Find_Pounds(string input)
     {
-        return "Hello, World!";
+        return input;
     }
 }

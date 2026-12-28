@@ -1,8 +1,9 @@
 public class SolverTests
 {
-    [Fact]
-    public void Hello_ReturnsHelloWorld()
+    [Theory]
+    [InlineData("..#..\n..#..")]
+    public void Return_Pound_Positions(string input)
     {
-        Assert.Equal("Hello, World!", Solver.Hello());
+        Assert.Equal(input, Solver.Find_Pounds(input));
     }
 }

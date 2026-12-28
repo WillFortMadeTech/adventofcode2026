@@ -1,1 +1,1 @@
-Console.WriteLine(Solver.Hello());
+Console.WriteLine(Solver.Find_Pounds("..#..\n..#.."));
